@@ -16,3 +16,13 @@
 ## 测试
 
 运行 `node --test` 以及 `python3 tests/browser.py`。后者需 Pillow、Playwright 和 PATH 中的 chromium 或 Playwright 配套 Chromium，会在临时目录生成四张合成 PNG，并使用临时回环服务器。MIT 授权。
+
+## 导出帧坐标 JSON
+
+预览有效时，直接点击「下载帧坐标 JSON」获得 UTF-8 的 `spritesheet.json`。无需先下载 PNG。文件只在本地生成，包含原文件名，不包含路径和图片数据。分享前请检查文件名。
+
+- `version` 为 1。`atlas` 记录图集 name、width、height。拼接时名称为 spritesheet.png，导入图集时沿用文件名。
+- `grid` 记录 columns、rows、margin、gap。`frameCount` 等于 frames 数组长度。
+- 每帧包含 name、index、row、column、x、y、width、height 和 sourceSize（原帧宽高）。序号和行列从 1 开始。坐标从左上角 (0,0) 起算，向右、向下为正，单位为像素。裁切区域为 [x, x + width) × [y, y + height)。
+- 拼接按自然排序后的文件名记录实际帧，直接切分时沿用原布局可保留这些名称。新导入图集或更改切分布局时使用 frame-1.png 等编号。重名时用 index 区分。
+- 切分时「JSON 有效帧数」取前 N 格，留空取全部。此设置不限制 PNG 单格下载。透明帧可能是动画的一部分，因此不会依据透明度猜测有效帧数。

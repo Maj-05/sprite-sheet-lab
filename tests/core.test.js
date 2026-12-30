@@ -30,3 +30,14 @@ test('zero spacing and full capacity',()=>{
   assert.equal(data.frames.at(-1).x,15)
   assert.equal(data.frames.at(-1).y,15)
 })
+
+const {alphaBounds}=require('../core')
+test('alpha bounds respect row padding, adjacent cells and outer edges',()=>{
+  const data=new Uint8Array(34)
+  data[4]=255
+  assert.deepEqual(alphaBounds(data,17,5,3,2),{x:0,y:0,width:1,height:1,empty:true})
+  data[33]=1
+  assert.deepEqual(alphaBounds(data,17,5,3,2),{x:2,y:1,width:1,height:1,empty:false})
+  data[8]=128
+  assert.deepEqual(alphaBounds(data,17,5,3,2),{x:0,y:0,width:3,height:2,empty:false})
+})
